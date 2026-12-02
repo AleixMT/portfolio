@@ -12,20 +12,22 @@ The rules below describe how a project earns its place in it.
 
 ## One-way synchronization
 
-At all times, keep content flowing in one direction, from `portfolio.yml` into the two targets
+At all times, keep content flowing in one direction, from `portfolio.yml` into the targets
 under `content/`:
 
 ```
                  ┌─►  content/AleixMT/README.md      (GitHub profile README for AleixMT/AleixMT)
-portfolio.yml ───┤
-                 └─►  content/AleixMT.github.io/      (Jekyll portfolio website)
+portfolio.yml ───┼─►  content/AleixMT.github.io/      (Jekyll portfolio website)
+                 └─►  content/FeinaActiva/README.md   (record of the CV on feinaactiva.gencat.cat)
 ```
 
 Rules:
 
-- `portfolio.yml` is authored by hand. The two `content/` targets are **derived** from it.
+- `portfolio.yml` is authored by hand. The `content/` targets are **derived** from it.
 - Never propagate changes the other way — nothing in `content/` feeds back into `portfolio.yml`.
-- Whenever `portfolio.yml` changes, update **both** targets so they reflect it.
+- Whenever `portfolio.yml` changes, update the two repo targets (`AleixMT`, `AleixMT.github.io`) so
+  they reflect it. The Feina Activa target is updated only when asked — see
+  [Feina Activa](#feina-activa).
 - Do not delete pre-existing material in a target that simply has no counterpart in
   `portfolio.yml` (e.g. `content/AleixMT.github.io/_posts/Organizations/Personal_Projects_AleixMT/*Study-of-Artemia-sp*`)
   unless explicitly asked.
@@ -41,7 +43,19 @@ Rules:
 - `content/AleixMT.github.io/` — its own git repo, remote `AleixMT/AleixMT.github.io`, branch
   `master`.
 
+- `content/FeinaActiva/` — plain folder, not a git repo (and gitignored by the root repo).
+
 Commit inside whichever subdir you changed. Commit and push only when asked.
+
+## Feina Activa
+
+The Generalitat de Catalunya job portal [Feina Activa](https://feinaactiva.gencat.cat) holds a
+Spanish-language copy of the CV. It has no API: it is filled through the CV wizard in the user's
+logged-in Chrome (Claude in Chrome), tabs *Datos principales › Datos académicos › Experiencia ›
+Otros conocimientos › Futuro empleo › Videocurrículum*. `content/FeinaActiva/README.md` records
+the mapping rules and exactly what was entered; when re-syncing, translate the changed
+`portfolio.yml` entries into Spanish, edit them in the portal, then update that file. *Futuro
+empleo* (salary, relocation, remote work…) is not in `portfolio.yml`: ask the user.
 
 ## Rendering portfolio.yml
 

@@ -686,20 +686,29 @@ content:
         Elected to the board of directors of ASBTEC as the member responsible for informatics.
 
   certificates:
+    # `level` is not part of the YAMLResume schema (it is accepted but not rendered). It records the
+    # proficiency used by derived targets that require one, e.g. Feina Activa "Otros conocimientos"
+    # (Advanced → Alto, Intermediate → Medio, Elementary → Bajo). Confirmed by the user on 2026-12-03.
     - name: Oxford Certified B2 Level of English
       issuer: University of Oxford
     - name: B1 driver license with own transport
       issuer: Dirección General de Tráfico (DGT)
+      level: Advanced
     - name: Data stewarding and data curation courses
       issuer: Various providers
+      level: Advanced
     - name: Fundamentals of Arduino
       issuer: Not specified  # TODO: fill issuer
+      level: Intermediate
     - name: Microsoft Office
       issuer: Not specified  # TODO: fill issuer
+      level: Advanced
     - name: Music Theory
       issuer: Not specified  # TODO: fill issuer
+      level: Intermediate
     - name: Mechanography
       issuer: Not specified  # TODO: fill issuer
+      level: Advanced
 
   publications:
     - name: Hyperedge prediction and the statistical mechanisms of higher-order and lower-order interactions in complex networks
