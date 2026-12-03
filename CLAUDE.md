@@ -18,7 +18,8 @@ under `content/`:
 ```
                  ┌─►  content/AleixMT/README.md      (GitHub profile README for AleixMT/AleixMT)
 portfolio.yml ───┼─►  content/AleixMT.github.io/      (Jekyll portfolio website)
-                 └─►  content/FeinaActiva/README.md   (record of the CV on feinaactiva.gencat.cat)
+                 ├─►  content/FeinaActiva/README.md   (record of the CV on feinaactiva.gencat.cat)
+                 └─►  content/UNIR/README.md          (record of the profile on empleo.unir.net)
 ```
 
 Rules:
@@ -26,8 +27,8 @@ Rules:
 - `portfolio.yml` is authored by hand. The `content/` targets are **derived** from it.
 - Never propagate changes the other way — nothing in `content/` feeds back into `portfolio.yml`.
 - Whenever `portfolio.yml` changes, update the two repo targets (`AleixMT`, `AleixMT.github.io`) so
-  they reflect it. The Feina Activa target is updated only when asked — see
-  [Feina Activa](#feina-activa).
+  they reflect it. The job-portal targets (Feina Activa, UNIR) are updated only when asked — see
+  [Job portals](#job-portals).
 - Do not delete pre-existing material in a target that simply has no counterpart in
   `portfolio.yml` (e.g. `content/AleixMT.github.io/_posts/Organizations/Personal_Projects_AleixMT/*Study-of-Artemia-sp*`)
   unless explicitly asked.
@@ -43,11 +44,20 @@ Rules:
 - `content/AleixMT.github.io/` — its own git repo, remote `AleixMT/AleixMT.github.io`, branch
   `master`.
 
-- `content/FeinaActiva/` — plain folder, not a git repo (and gitignored by the root repo).
+- `content/FeinaActiva/`, `content/UNIR/` — plain folders, not git repos (and gitignored by the
+  root repo).
 
 Commit inside whichever subdir you changed. Commit and push only when asked.
 
-## Feina Activa
+## Job portals
+
+Job portals hold Spanish-language copies of the CV. They have no API: they are filled in the
+user's logged-in Chrome (Claude in Chrome). Each has a record file under `content/` with its
+mapping rules and exactly what was entered; when re-syncing, translate the changed `portfolio.yml`
+entries into Spanish, edit them in the portal, then update the record. Job preferences (salary,
+relocation, remote work…) are not in `portfolio.yml`: ask the user.
+
+### Feina Activa
 
 The Generalitat de Catalunya job portal [Feina Activa](https://feinaactiva.gencat.cat) holds a
 Spanish-language copy of the CV. It has no API: it is filled through the CV wizard in the user's
@@ -56,6 +66,13 @@ Otros conocimientos › Futuro empleo › Videocurrículum*. `content/FeinaActiv
 the mapping rules and exactly what was entered; when re-syncing, translate the changed
 `portfolio.yml` entries into Spanish, edit them in the portal, then update that file. *Futuro
 empleo* (salary, relocation, remote work…) is not in `portfolio.yml`: ask the user.
+
+### Empleo UNIR
+
+https://empleo.unir.net/talent/profile — record in `content/UNIR/README.md`. Sections: header
+(*Editar perfil*), *Trayectoria laboral*, *Formación*, *Idiomas*, *Mis conocimientos* (only exact
+matches from the portal's predictive catalogue) and *Mis intereses*. *Formación* also holds UNIR's
+own imported records (Master, courses); leave them alone.
 
 ## Rendering portfolio.yml
 

@@ -72,8 +72,8 @@ content:
       url: https://www.unir.net/
       degree: Master
       area: Software Engineering and Computer Systems
-      startDate: Sep 2023
-      endDate: Sep 2025
+      startDate: Oct 2023
+      endDate: Nov 2025
     - institution: Universitat Rovira i Virgili
       url: https://www.urv.cat/
       degree: Bachelor
@@ -709,6 +709,26 @@ content:
     - name: Mechanography
       issuer: Not specified  # TODO: fill issuer
       level: Advanced
+    # Courses taken at UNIR (as recorded on empleo.unir.net, 2026-12-03). `startDate` is not part
+    # of the YAMLResume certificate schema (accepted, not rendered); `date` is set only once the
+    # course is finished.
+    - name: "TÜV Rheinland certification course: Information Security Management System according to ISO 27001:2013"
+      issuer: UNIR — Escuela Superior de Ingeniería y Tecnología
+      startDate: Oct 2024
+      date: Nov 2024
+      level: Intermediate
+    - name: Python Programming course
+      issuer: UNIR — Escuela Superior de Ingeniería y Tecnología
+      startDate: Jan 2024  # in progress
+      level: Advanced
+    - name: "AWS Certified Cloud Practitioner preparation course"
+      issuer: UNIR — Escuela Superior de Ingeniería y Tecnología
+      startDate: Sep 2023  # in progress
+      level: Intermediate
+    - name: "AZ-900: Microsoft Azure Fundamentals preparation course"
+      issuer: UNIR — Escuela Superior de Ingeniería y Tecnología
+      startDate: Sep 2023  # in progress
+      level: Intermediate
 
   publications:
     - name: Hyperedge prediction and the statistical mechanisms of higher-order and lower-order interactions in complex networks
